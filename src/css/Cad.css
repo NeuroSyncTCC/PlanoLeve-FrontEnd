@@ -1,0 +1,298 @@
+.cad-page{
+    --purple-1: #6C46F3;
+    --purple-2: #CDB9FF;
+    --bg: #fff;
+    --muted: #9a98a8;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: var(--bg);
+    font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    box-sizing:border-box;
+}
+
+.cad-page .cad-main{
+    flex:1;
+    max-width:1200px;
+    margin:25px auto;
+    padding: 0 20px 40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background: #fff url('../assets/fundosite.png') center/cover no-repeat;
+    background-size: cover;
+}
+
+.cad-page .cad-header{
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+  text-align: left;
+  padding: 10px 20px;
+  background: linear-gradient(to right, #C7C1FD, #777397);
+  height: 92px;
+    width: 100%;
+    box-sizing: border-box;
+  box-shadow: 0 4px 10px #0000001a;
+}
+
+.cad-page .cad-header-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+}
+
+ .cad-logo-text{
+  font-size: 2.5rem;
+  font-weight: bold;
+  font-family: Oswald ;
+  color:#073642;
+}
+
+.cad-page{
+    display:flex;
+    align-items:left;
+    gap:12px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.cad-page .cad-logo-dot{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    display:inline-block;
+}
+
+.cad-page{
+    font-size:18px
+}
+
+.cad-page .cad-main{
+    flex:1;
+    width: 100%;
+    max-width:2000px;
+    margin: -12px 0 0;
+    padding:40px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background: #fff url('../assets/fundosite.png') center/cover no-repeat;
+}
+
+.cad-page .cad-intro{
+    text-align:center;
+    margin-top: 40px;
+}
+
+.cad-page .cad-badge{
+    background:transparent;
+    border:1px solid rgba(108,70,243,0.18);
+    padding:10px 18px;
+    border-radius:22px;
+    color: #4C328F;
+    font-weight:600;
+    margin-bottom:18px
+}
+
+.cad-page .cad-intro h1{
+    font-size:40px;
+    color:var(--purple-1);
+    margin:6px 0 8px
+}
+
+.cad-page .cad-sub{
+    color:var(--muted);
+    max-width:760px;
+    margin:0 auto
+}
+
+.cad-page .cad-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+    width:890px;
+    height:350px;
+    margin-top:18px
+    
+}
+
+.cad-page .cad-card{
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    border-radius: 25px;
+    border:1px solid #eee;
+    padding:px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(16,8,36,0.04)
+}
+
+.cad-page .card-top{
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:8px
+}
+
+.cad-page .card-icon{
+    width:64px;
+    height:64px;
+    border-radius:32px;
+    background:linear-gradient(180deg, rgba(108,70,243,0.08), rgba(108,70,243,0.03));
+    display:flex;
+    align-items:center;
+    justify-content:center
+}
+
+.cad-page .cad-card h3{
+    color:var(--purple-1);
+    margin:12px 0 6px;
+    font-size:20px
+}
+
+.cad-page .card-divider{
+    width: 150px;
+    height:3px;
+    background:#eee;
+    border-radius:4px;
+    margin:6px 0 12px
+}
+
+.cad-page .card-desc{
+    color:#8c8aa0;
+    font-size:12px;
+    line-height:1.4;
+    margin:0 0 18px;
+    padding:0 6px
+}
+
+.cad-page .card-btn{
+    padding:12px 22px;
+    border-radius:28px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    font-size:16px;
+    margin-bottom:50px;
+    margin-top:12px;
+    
+}
+.cad-page .card-btn.primary{
+    background:var(--purple-1);
+    color:#fff
+
+}
+.cad-page .card-btn.secondary{
+    background:linear-gradient(90deg,var(--purple-1),#8f6ffb);
+    color:#fff
+}
+
+.cad-page .cad-footer-row{
+    margin-top: 50px;
+    color:#777
+}
+
+.cad-page .cad-footer-row a{
+    color:var(--purple-1);
+    text-decoration:none;
+    font-weight:600;
+    margin-left:6px
+}
+
+.cad-page .cad-bottom{
+   height: 92px;
+   background: linear-gradient(to right, #C7C1FD, #777397);
+   padding: 10px 20px;
+   margin-top: -12px;
+}
+
+@media (max-width:900px){
+    .cad-page .cad-intro h1{font-size:28px}
+    .cad-page .cad-cards{grid-template-columns:1fr;gap:18px}
+    .cad-page .cad-main{padding:20px}
+}
+
+.cad-page{
+    position:relative;
+    overflow:hidden
+}
+
+.cad-page::before{
+    content:"";
+    position:absolute;
+    left:-120px;
+    top:40px;
+    width:320px;
+    height:320px;
+    background:radial-gradient(circle at 30% 30%, rgba(108,70,243,0.12), rgba(108,70,243,0.02) 45%, transparent 60%);
+    border-radius:50%;
+    pointer-events:none;
+}
+.cad-page::after{
+    content:"";
+    position:absolute;
+    right:-140px;
+    bottom:-80px;
+    width:360px;
+    height:360px;
+    background:radial-gradient(circle at 70% 70%, rgba(108,70,243,0.12), rgba(108,70,243,0.02) 45%, transparent 60%);
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.cad-page .cad-card{
+    transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s, border-color .28s
+}
+
+.cad-page .cad-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 40px rgba(16,8,36,0.08);
+    border-color:rgba(108,70,243,0.08)
+}
+
+.cad-page .card-btn{transition:transform .16s ease, filter .16s ease}
+
+.cad-page .card-btn:focus{
+    outline:3px solid rgba(108,70,243,0.12);
+    outline-offset:3px
+}
+
+.cad-page .card-btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(.96)
+}
+
+.cad-page .cad-logo:hover .cad-logo-dot{
+    transform:scale(1.03);
+    transition:transform .2s
+}
+
+@media (max-width:480px){
+    .cad-page .cad-intro h1{font-size:22px}
+
+    .cad-page .cad-badge{padding:8px 14px;font-size:13px}
+
+    .cad-page .cad-main{padding:14px}
+    
+    .cad-page .cad-card{padding:22px;border-radius:18px}
+    
+    .cad-page .card-icon{width:56px;height:56px}
+}
+
+.Sem-Linha {
+    text-decoration: none;
+    color:#eee
+}
+
+.Sem-Linha:active {
+    color:white;
+}
