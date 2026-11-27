@@ -68,10 +68,8 @@
 .sec1 .subt {
     font-size: 13px;
     font-weight: bold;
-
-    margin: 0 0 20px;
-
-    color: var(--preto)
+    margin: 0 0 12px;
+    color: var(--preto);
 }
 
 .sec1 hr {
@@ -85,40 +83,35 @@
 
 .sec2 {
     flex: 1;
-
     display: flex;
     justify-content: center;
     align-items: flex-start;
 
-    padding-top: 50px;
-    padding-bottom: 30px;
+    padding-top: 25px;
+    padding-bottom: 15px;
 }
 
 .sec2 h2 {
     color: var(--roxo-medio);
-
-    font-size: 23px;
-
-    margin: 5px 0 25px;
+    font-size: 21px;
+    margin: 0 0 15px;
 }
 
 .cadpform {
     width: 100%;
     max-width: 375px;
-    height: 515px;
+    height: auto;
+    min-height: 0;
 
     border: none;
     border-radius: 30px;
-
     background: var(--cinza);
 
-    padding: 25px 20px 0px;
-
+    padding: 20px 20px 15px;
     margin: 0;
 
     text-align: center;
 }
-
 
 .cadpform input {
     width: 100%;
@@ -186,15 +179,21 @@
     text-align: center;
 }
 
-.divnome{
+.divnome {
     position: relative;
-    padding-bottom: 20px;
+    padding-bottom: 12px;
 }
 
-.divemail{
+.divemail {
     position: relative;
     width: 100%;
-    padding-bottom: 20px;
+    padding-bottom: 12px;
+}
+
+.divsenha {
+    position: relative;
+    width: 100%;
+    padding-bottom: 12px;
 }
 
 .linhaEmail{
@@ -202,11 +201,6 @@
     width: 100%;
 }
 
-.divsenha{
-    position: relative;
-    width: 100%;
-    padding-bottom: 20px;
-}
 
 .linhaSenha {
     position: relative;
@@ -226,23 +220,21 @@
 }
 
 .btnCriar {
-    width: 250px;
-    height: 40px;
+    width: 270px;
+    height: 36px;
 
-    margin: 15px 0 10px;
+    margin: 8px 0 5px;
 
     border: none;
     border-radius: 25px;
 
     background: var(--roxo-medio);
-
     color: var(--branco);
 
     font-size: 14px;
     font-weight: bold;
 
     cursor: pointer;
-
     transition: 0.2s;
 }
 
@@ -302,37 +294,186 @@
     margin-left:6px
 }
 
+.tipoCad {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
 
+.btnTipo {
+    width: 130px;
+    height: 32px;
+
+    border-radius: 20px;
+    border: 1px solid var(--roxo-medio);
+
+    background: var(--branco);
+    color: var(--roxo-medio);
+
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btnTipo:hover {
+    background: var(--roxo-claro);
+    color: var(--roxo-escuro);
+}
+
+.btnTipo.selecionado {
+    background: var(--roxo-medio);
+    color: var(--branco);
+    border-color: var(--roxo-medio);
+}
+
+/* NOTEBOOKS E TELAS MENORES */
+@media (max-width: 1100px) {
+
+    .cad-esquerda {
+        width: 55%;
+    }
+
+    .cad-direita {
+        width: 45%;
+    }
+
+    .cadpform {
+        max-width: 360px;
+    }
+
+    .imagem-lat {
+        width: 90%;
+        height: 420px;
+    }
+
+}
+
+
+/* TABLETS */
 @media (max-width: 900px) {
+
+    .cad {
+        min-height: 100vh;
+    }
+
     .cad-esquerda {
         width: 100%;
+        min-height: 100vh;
     }
 
     .cad-direita {
         display: none;
     }
 
-    .cadpform {
-        width: 90%;
-    }
-}
-
-@media (max-width: 600px) {
     .sec1 {
         width: 90%;
     }
 
+    .sec2 {
+        padding: 25px 0;
+        align-items: center;
+    }
+
     .cadpform {
         width: 90%;
-        height: 515px;
+        max-width: 400px;
+    }
+
+}
+
+
+/* CELULARES */
+@media (max-width: 600px) {
+
+    .cad {
+        flex-direction: column;
+        min-height: 100dvh;
+    }
+
+    .cad-esquerda {
+        width: 100%;
+        min-height: 100dvh;
+    }
+
+    #logo {
+        font-size: 2rem;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .sec1 {
+        width: 90%;
+    }
+
+    .sec1 h1 {
+        font-size: 25px;
+    }
+
+    .sec1 .subt {
+        font-size: 12px;
+    }
+
+    .sec2 {
+        width: 100%;
+        padding: 20px 0;
+        align-items: flex-start;
+    }
+
+    .cadpform {
+        width: 92%;
+        max-width: 375px;
+        padding: 20px 15px;
+        border-radius: 25px;
+    }
+
+    .sec2 h2 {
+        font-size: 20px;
     }
 
     .cadpform input {
         width: 100%;
+        max-width: none;
+    }
+
+    .tipoCad {
+        gap: 10px;
+    }
+
+    .btnTipo {
+        width: 50%;
+        max-width: 140px;
+        font-size: 12px;
     }
 
     .btnCriar {
-        width: 80%;
+        width: 90%;
         max-width: 250px;
     }
+
+    .aa p {
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* CELULARES PEQUENOS */
+@media (max-width: 360px) {
+
+    .sec1 h1 {
+        font-size: 22px;
+    }
+
+    .cadpform {
+        width: 95%;
+        padding: 18px 12px;
+    }
+
+    .btnTipo {
+        font-size: 11px;
+    }
+
 }

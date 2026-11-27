@@ -1,0 +1,36 @@
+.tdah-secao .tasks-panel {
+  width: 100%;
+  max-width: none;
+}
+
+.tdah-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tdah-cabecalho button,
+.tdah-link-botao {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.tdah-link-botao {
+  display: inline-block;
+  border-color: transparent;
+  background: #6d4aff;
+  color: #fff;
+}
+
+.tdah-vazio {
+  margin: 12px 0 0;
+  opacity: 0.7;
+}

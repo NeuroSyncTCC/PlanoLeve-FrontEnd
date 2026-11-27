@@ -539,3 +539,345 @@
     cursor: default;
     transition: all 0.3s ease;
 }
+
+.dashboard-empty {
+                    color: #777;
+                    font-size: 14px;
+                    padding: 15px 0;
+                }
+
+                .task-summary {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 15px;
+                    color: #6345d1;
+                    font-weight: 600;
+                }
+
+                .task-summary svg {
+                    width: 19px;
+                    height: 19px;
+                }
+
+                .streak-progress {
+                    margin-top: 20px;
+                }
+
+                .streak-progress-bar {
+                    height: 8px;
+                    background: #e8e5ef;
+                    border-radius: 10px;
+                    overflow: hidden;
+                }
+
+                .streak-progress-fill {
+                    height: 100%;
+                    background: #6345d1;
+                    border-radius: 10px;
+                    transition: width 0.3s ease;
+                }
+
+                .streak-progress span {
+                    display: block;
+                    text-align: center;
+                    font-size: 13px;
+                    margin-top: 8px;
+                    color: #777;
+                }
+
+                .timer-description {
+                    color: #777;
+                    font-size: 14px;
+                    text-align: center;
+                    margin: 10px 0 20px;
+                }
+
+                .timer-actions {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 12px;
+                }
+
+                .timer-button {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    cursor: pointer;
+                }
+
+                .timer-reset {
+                    width: 42px;
+                    height: 42px;
+                    border: none;
+                    border-radius: 50%;
+                    background: #eeeaf7;
+                    color: #6345d1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                }
+
+                .timer-message {
+                    text-align: center;
+                    font-size: 13px;
+                    margin-top: 15px;
+                    color: #6345d1;
+                }
+
+                .connected-users {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                }
+
+                .connected-user {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px;
+                    border: 1px solid #e5e5e5;
+                    border-radius: 8px;
+                    background: white;
+                    cursor: pointer;
+                    text-align: left;
+                    color: #444;
+                }
+
+                .connected-user.selected {
+                    border-color: #6345d1;
+                    background: #f3f0ff;
+                    color: #6345d1;
+                }
+
+                .connected-user span {
+                    font-size: 14px;
+                }
+
+/* ===== Ajustes da dashboard ===== */
+
+.Header {
+    --painel-largura: 340px;
+    --painel-gap: 84px;
+}
+
+.panel {
+    width: var(--painel-largura);
+}
+
+#Div-1 {
+    gap: var(--painel-gap);
+}
+
+/* Cronômetro: mesma largura dos dois quadrados juntos (com o espaço entre eles) */
+.panel-2 {
+    width: calc(var(--painel-largura) * 2 + var(--painel-gap));
+}
+
+/* Lista de usuários conectados com rolagem, se houver muitos */
+.connected-users {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+}
+
+/* Quadrados com lista de tarefas (são <div>, não <fieldset>) */
+.card-tarefas {
+    --linha-tarefa: 36px;
+}
+
+.card-tarefas-tdah {
+    --linha-tarefa: 48px;
+}
+
+/* A lista mostra até 4 linhas; passou disso, aparece a barra de rolagem */
+.acompanhamento-lista,
+.card-tarefas > .task-list {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: calc(var(--linha-tarefa) * 4);
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+}
+
+.card-tarefas .task-list li {
+    box-sizing: border-box;
+    height: var(--linha-tarefa);
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #f0eff7;
+}
+
+.card-tarefas .task-list li:last-child {
+    border-bottom: none;
+}
+
+.card-tarefas .task-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-tarefas .task-time {
+    flex-shrink: 0;
+}
+
+.card-tarefas .dashboard-empty {
+    margin: 0;
+    padding: 8px 0;
+}
+
+/* Resumo de concluídas: centralizado e preso no rodapé do quadrado */
+.card-tarefas .task-summary {
+    flex-shrink: 0;
+    justify-content: center;
+    margin: auto 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #ecebf5;
+}
+
+/* Quadrado de acompanhamento (responsável) */
+.acompanhamento-panel .mini-card {
+    flex-shrink: 0;
+    margin: 0 0 12px;
+    padding: 10px 14px;
+}
+
+.acompanhamento-panel .mini-card-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.acompanhamento-subtitulo {
+    flex-shrink: 0;
+    margin: 0 0 6px;
+    color: #6d54e1;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+/* Telas médias: os quadrados passam a ficar um embaixo do outro */
+@media (max-width: 1100px) {
+    #Div-1 {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .panel,
+    .panel-2 {
+        width: 100%;
+        max-width: 520px;
+    }
+}
+
+/* Telas pequenas: espaçamentos e números menores */
+@media (max-width: 640px) {
+    .Header {
+        padding: 20px 16px;
+    }
+
+    #Div-1,
+    #Div-2 {
+        margin-top: 24px;
+        padding: 0 0 24px;
+    }
+
+    .card-panel {
+        padding: 20px;
+    }
+
+    .timer-value {
+        font-size: 3.4rem;
+    }
+
+    .sequence-value {
+        font-size: 4rem;
+    }
+
+    .sequence-emoji {
+        font-size: 2.6rem;
+    }
+}
+
+/* ===== Botões do cronômetro ===== */
+
+.timer-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* Botão principal (Iniciar / Pausar): mesmo tamanho nos dois estados */
+.timer-actions .timer-button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 120px;
+    max-width: 240px;
+    height: 48px;
+    margin: 0;
+    padding: 0 24px;
+    gap: 8px;
+    border: none;
+    border-radius: 24px;
+    background: #6d54e1;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(109, 84, 225, 0.28);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.timer-actions .timer-button:hover {
+    background: #5b43cf;
+}
+
+.timer-actions .timer-button:active {
+    transform: scale(0.97);
+}
+
+/* Botão de reiniciar: círculo da mesma altura do botão principal */
+.timer-actions .timer-reset {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #eeeaf7;
+    color: #6d54e1;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.timer-actions .timer-reset:hover {
+    background: #e2dcf5;
+}
+
+.timer-actions .timer-reset:active {
+    transform: scale(0.94);
+}
+
+/* Foco por teclado */
+.timer-actions button:focus-visible {
+    outline: 3px solid rgba(109, 84, 225, 0.45);
+    outline-offset: 3px;
+}
+
+/* Celular: o botão principal ocupa a largura disponível */
+@media (max-width: 640px) {
+    .timer-actions .timer-button {
+        max-width: none;
+    }
+}

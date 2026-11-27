@@ -1,6 +1,7 @@
 import '../css/Home.css'
-import { Link } from 'react-router-dom' 
+import { Link, NavLink } from 'react-router-dom' 
 import img from '../assets/image.png'
+import logo from '../assets/logo - site.png'
 
 {/*Icones Funcionalidades*/}
 import Relogio from '../assets/Relogio.svg'
@@ -11,9 +12,7 @@ import Estatisticas from '../assets/Estatisticas.svg'
 import { Sun, Coffee, Briefcase, Hamburger, BookOpen,} from 'lucide-react'
 
 {/*Icones Rodapé*/}
-import Instagram from '../assets/Instagram.svg'
-import Youtube from '../assets/Youtube.svg'
-import Facebook from '../assets/Facebook.svg'
+import GitHub from '../assets/Octicons-mark-github.svg'
 
 
 export function Home() {
@@ -23,15 +22,27 @@ export function Home() {
       {/*Navegação*/}
     <header id='OnFocus'>
       <nav className="navbar">
-      <div className="logo">PlanoLeve</div>
+
+      <div className='logodiv'>
+        <img src={logo} alt="Logo do site" className="logoimg" />
+        <h1 className='logo'><span className="plano1">Plano</span><span className="leve2">Leve</span></h1>
+      </div>
+      
+
       <div className="nav-links">
-        <button className="bh">Explorar</button>
-        <button className="bh">Sobre</button>
-        <button className="bh">Contato</button>
-        <Link to="Login">
-          <button className="bh">Login</button>
+        <NavLink to="/" end className="nav-item"> Início </NavLink> 
+        <NavLink to="/Ajuda" className="nav-item"> Ajuda </NavLink> 
+        <NavLink to="/Sobre" className="nav-item"> Sobre </NavLink>
+      </div>
+      <div className="nav-actions">
+         <Link to="/CadResp"> 
+          <button className='bh'>Começar agora</button>
+        </Link>
+        <Link to="/Login">
+          <button className="nav-item">Entrar</button>
         </Link>
       </div>
+      
       </nav>
     </header>
       
@@ -39,9 +50,11 @@ export function Home() {
     <section id='rotinas'>
       <fieldset id="rotina">
         <div id="divR1">
-          <h2>Rotinas e lembretes que acompanham seu ritmo!</h2>
+          <h2>Mais organização e autonomia para pessoas com TDAH.</h2>
           <h4 id="h4rot">Organize seu dia, crie hábitos e receba lembretes no momento certo para nunca esquecer o que importa.</h4>
-            <Link to="Login">
+
+          <div className='cmca'>
+            <Link to="/CadResp">
             <button className="bh">Começar agora</button><br/>
           </Link>
           <p className="alinhamentoIcon">
@@ -51,10 +64,12 @@ export function Home() {
           <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
           clique aqui para iniciar
           </p>
+          </div>
+
         </div>
 
         <div id="divR2">
-          <img src={img} alt="Exemplo de rotina" id="img-1" style={{ width: '105%' }} />
+          <img src={img} alt="Exemplo de rotina" id="img-1" />
         </div>
       </fieldset>
     </section>
@@ -175,7 +190,7 @@ export function Home() {
               <br/>
               </fieldset>
               <div id="DivPronto">
-              <Link to="CadResp">
+              <Link to="/CadResp">
               <button className="bh">Começar agora</button><br/>
               </Link>
               <p className="alinhamentoIcon">
@@ -200,16 +215,8 @@ export function Home() {
                             <p className="social-title">Nos acompanhe!</p>
                         <div className="social-icons">
                             <div>
-                                <a href="#">Instagram</a>
-                                <img className="social-icon1" src={Instagram} alt="Instagram"/>
-                            </div>
-                            <div>
-                                <a href="#">Youtube</a>
-                                <img className="social-icon2" src={Youtube} alt="Youtube"/>
-                            </div>
-                            <div>
-                                <a href="#">Facebook</a>
-                                <img className="social-icon3" src={Facebook} alt="Facebook"/>
+                                <a href="https://github.com/NeuroSyncTCC" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <img className="social-icon1" src={GitHub} alt="GitHub"/>
                             </div>
                         </div>
                     </div>
@@ -217,43 +224,17 @@ export function Home() {
                     <div className="footer-section">
                       <h3>Navegação</h3>
                       <ul>
-                        <li><a href="#">Início</a></li>
-                        <li><a href="#">Explorar</a></li>
-                        <li><a href="#">Sobre</a></li>
-                        <li><a href="#">Contato</a></li>
-                        <li><a href="#">Login</a></li>
+                        <li><Link to="/">Início</Link></li>
+                        <li><Link to="/Ajuda">Ajuda</Link></li>
+                        <li><Link to="/Sobre">Sobre</Link></li>
+                        <li><Link to="/Login">Login</Link></li>
                       </ul>
                     </div>
-
-                    <div className="footer-section">
-                      <h3>Recursos</h3>
-                      <ul>
-                        <li><a href="#">Como Funciona</a></li>
-                        <li><a href="#">Planos</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Central de ajuda</a></li>
-                        <li><a href="#">Privacidade</a></li>
-                      </ul>
-                    </div>
-
-                    <div className="footer-section">
-                      <h3>Suporte</h3>
-                      <ul>
-                        <li><a href="#">Ajuda</a></li>
-                        <li><a href="#">Fale Conosco</a></li>
-                        <li><a href="#">Termos de Uso</a></li>
-                        <li><a href="#">Política de Privacidade</a></li>
-                      </ul>
-                    </div>
-
                                         <div className="footer-section contact">
                                             <h3>Contato</h3>
                                             {/*Email*/}
                                             <p className="alinhamentoIcon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-mail-icon lucide-mail"> <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>
                                             </svg> tccneurosync@gmail.com</p><br/>
-                                            {/*Telefone*/}
-                                            <p className="alinhamentoIcon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-phone-icon lucide-phone"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-                                            (24) 99999-9999</p><br/>
                                             {/*Endereço*/}
                                             <p className="alinhamentoIcon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                                             Volta Redonda, RJ</p><br/>

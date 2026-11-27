@@ -13,16 +13,20 @@ export function CadResp() {
     const [mostrarConfSenha, setMostrarConfSenha] = useState(false);
     const navigate = useNavigate();
 
+    type TipoUsuario = "responsavel" | "tdah";
+
+const [tipoUsuario, setTipoUsuario] = useState<TipoUsuario>("responsavel");
+
 function validarEmail(email: string) {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(email);
 }
 
-function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!nome || !email || !senha || !confsenha) {
-            return;
+        return;
     }
 
     if (!validarEmail(email)) {
@@ -36,14 +40,41 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     if (senha !== confsenha) {
         return;
     }
+    
+    console.log("Tipo antes do envio:", tipoUsuario);
 
-    navigate("/Restrita");
+    try {
+        const response = await fetch("https://plano-leve-backend.onrender.com/api/auth/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nome,
+                email,
+                senha,
+                tipo: tipoUsuario
+            })
+        });
 
-    console.log({
-        nome,
-        email,
-        senha,
-    });
+        const data = await response.json();
+
+        console.log("Tipo enviado:", tipoUsuario);
+        console.log("Resposta do backend:", data);
+
+        if (!response.ok) {
+            alert(data.erro || "Erro ao criar conta");
+            return;
+        }
+
+        localStorage.setItem("token", data.token);
+
+        navigate("/Login");
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível conectar ao servidor");
+    }
 }
 
 
@@ -65,7 +96,7 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                             <form onSubmit={handleSubmit}>
                             <div className='divnome'>
                                 <p>
-                                <label htmlFor="nome">Nome completo</label>
+                                <label htmlFor="nome">Nome</label>
                                 </p>
                                 <input type="text" id="nome" placeholder="Digite seu nome" required autoFocus value={nome} onChange={(e) => setNome(e.target.value)}/>
                             </div>
@@ -98,6 +129,23 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                                     {confsenha && senha !== confsenha && (<p className='pconf'>As senhas não coincidem</p>)}
                                 </div>
                             </div>
+                            <div className='tipoCad'>
+    <button
+        type="button"
+        className={`btnTipo ${tipoUsuario === "responsavel" ? "selecionado" : ""}`}
+        onClick={() => setTipoUsuario("responsavel")}
+    >
+        Sou responsável
+    </button>
+
+    <button
+        type="button"
+        className={`btnTipo ${tipoUsuario === "tdah" ? "selecionado" : ""}`}
+        onClick={() => setTipoUsuario("tdah")}
+    >
+        Tenho TDAH
+    </button>
+</div>
                             <div className='aa'>
                                 <button type="submit" className='btnCriar'>Criar conta</button>
                                 <p className='japossui'>Já tem uma conta? <Link className='lEntrar' to="/Login">Entrar</Link></p>
