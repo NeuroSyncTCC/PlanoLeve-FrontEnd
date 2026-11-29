@@ -11,6 +11,8 @@ import {
   Plus,
   Settings,
   Users,
+  Menu,
+  X
 } from "lucide-react";
 
 import { useEffect, useMemo, useState } from "react";
@@ -18,6 +20,7 @@ import { NavLink, Link } from "react-router-dom";
 
 import { listarUsuariosConectados } from "../services/api.ts";
 import type { UsuarioConectado } from "../services/api.ts";
+import { Notificacoes } from "../components/Notificacoes.tsx";
 
 type Task = {
   id: number;
@@ -65,6 +68,9 @@ function normalizeTask(task: Task): Task {
 }
 
 export function HomeRestrita() {
+
+  const [menuAberto, setMenuAberto] = useState(false);
+
   const today = new Date();
 
   const [selectedDate, setSelectedDate] = useState(dateKey(today));
@@ -397,58 +403,73 @@ export function HomeRestrita() {
 
   return (
     <div className="restrita-page">
-      <aside className="Navbar-Lateral">
-        <Link className="linklogo" to="/">
-          <button id="logores">
-            <span className="planol">Plano</span>
+      <aside className={`Navbar-Lateral ${menuAberto ? "menu-aberto" : ""}`}>
+  <div className="topo-navbar">
+    <Link className="linklogo" to="/" onClick={() => setMenuAberto(false)}>
+      <button id="logores">
+        <span className="planol">Plano</span>
+        <span className="levep">Leve</span>
+      </button>
+    </Link>
 
-            <span className="levep">Leve</span>
-          </button>
-        </Link>
+    <button
+      type="button"
+      className="menu-hamburguer"
+      onClick={() => setMenuAberto(!menuAberto)}
+      aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+      aria-expanded={menuAberto}
+    >
+      {menuAberto ? <X size={28} /> : <Menu size={28} />}
+    </button>
+  </div>
 
-        <div id="Nav-Bar">
-          <NavLink
-            end
-            to="/Restrita"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <House />
-            Inicio
-          </NavLink>
+  <div id="Nav-Bar">
+    <NavLink
+      end
+      to="/Restrita"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <House />
+      Inicio
+    </NavLink>
 
-          <NavLink
-            to="/Conexoes"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <Users />
-            Conexões
-          </NavLink>
+    <NavLink
+      to="/Conexoes"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <Users />
+      Conexões
+    </NavLink>
 
-          <NavLink
-            to="/Dashboard"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <LayoutDashboard />
-            Dashboard
-          </NavLink>
+    <NavLink
+      to="/Dashboard"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <LayoutDashboard />
+      Dashboard
+    </NavLink>
 
-          <NavLink
-            to="/Config"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <Settings />
-            Configurações
-          </NavLink>
-        </div>
-      </aside>
+    <NavLink
+      to="/Config"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <Settings />
+      Configurações
+    </NavLink>
+  </div>
+</aside>
 
       <div id="Div2">
         <header className="calendar-header">
@@ -459,6 +480,7 @@ export function HomeRestrita() {
           </div>
 
           <div className="header-actions">
+            <Notificacoes />
             {localStorage.getItem("planoLeveAvatar") ? (
               <img
                 src={localStorage.getItem("planoLeveAvatar") || ""}
@@ -467,7 +489,7 @@ export function HomeRestrita() {
                 style={{ objectFit: "cover" }}
               />
             ) : (
-              <div className="user-badge">G</div>
+              <div className="user-badge"></div>
             )}
           </div>
         </header>

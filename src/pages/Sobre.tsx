@@ -1,5 +1,7 @@
 import '../css/Sobre.css'
 import { Link, NavLink} from 'react-router-dom'
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import logo from '../assets/logo - site.png'
 
 import GitHub from '../assets/Octicons-mark-github.svg'
@@ -8,34 +10,57 @@ import imgsobre from '../assets/imgsobre.png'
 import { User, Calendar, CheckCheck, NotebookPen, Infinity, Sparkles } from 'lucide-react'
 
 export function Sobre() {
-    
+
+  const [menuAberto, setMenuAberto] = useState(false)
+
   return (
     <>
-       <header id='OnFocus'>
-      <nav className="navbar">
+      <header id='OnFocus'>
+  <nav className="navbar">
 
-      <div className='logodiv'>
-        <img src={logo} alt="Logo do site" className="logoimg" />
-        <h1 className='logo'><span className="plano1">Plano</span><span className="leve2">Leve</span></h1>
-      </div>
-      
+    <div className='logodiv'>
+      <img src={logo} alt="Logo do site" className="logoimg" />
+      <h1 className='logo'>
+        <span className="plano1">Plano</span>
+        <span className="leve2">Leve</span>
+      </h1>
+    </div>
 
-      <div className="nav-links">
-        <NavLink to="/" className="nav-item"> Início </NavLink> 
-        <NavLink to="/Ajuda" className="nav-item"> Ajuda </NavLink> 
-        <NavLink to="/Sobre" end className="nav-item"> Sobre </NavLink>
-      </div>
-      <div className="nav-actions">
-        <Link to="/CadResp"> 
-          <button className='bh'>Começar agora</button>
-        </Link>
-        <Link to="/Login">
-          <button className="nav-item">Entrar</button>
-        </Link>
-      </div>
-      
-      </nav>
-    </header>
+    <button
+      className="menu-hamburguer"
+      onClick={() => setMenuAberto(!menuAberto)}
+      aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+      aria-expanded={menuAberto}
+    >
+      {menuAberto ? <X size={28} /> : <Menu size={28} />}
+    </button>
+
+    <div className={`nav-links ${menuAberto ? 'menu-aberto' : ''}`}>
+      <NavLink to="/" className="nav-item" onClick={() => setMenuAberto(false)}>
+        Início
+      </NavLink>
+
+      <NavLink to="/Ajuda" className="nav-item" onClick={() => setMenuAberto(false)}>
+        Ajuda
+      </NavLink>
+
+      <NavLink to="/Sobre" end className="nav-item" onClick={() => setMenuAberto(false)}>
+        Sobre
+      </NavLink>
+    </div>
+
+    <div className={`nav-actions ${menuAberto ? 'menu-aberto' : ''}`}>
+      <Link to="/CadResp" onClick={() => setMenuAberto(false)}>
+        <button className='bh'>Começar agora</button>
+      </Link>
+
+      <Link to="/Login" onClick={() => setMenuAberto(false)}>
+        <button className="nav-item">Entrar</button>
+      </Link>
+    </div>
+
+  </nav>
+</header>
 
     <section className='sect-um'>
       <div className='sect-div-um'>

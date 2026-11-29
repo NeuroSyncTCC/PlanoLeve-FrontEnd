@@ -9,6 +9,8 @@ import {
   LayoutDashboard,
   Settings,
   Users,
+  Menu,
+  X,
 } from "lucide-react";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -21,6 +23,7 @@ import {
   obterResponsavelConectado,
 } from "../services/api.ts";
 import type { Tarefa } from "../services/api.ts";
+import { Notificacoes } from "../components/Notificacoes.tsx";
 
 const weekdays = [
   "Domingo",
@@ -66,6 +69,8 @@ function normalizarTarefa(tarefa: Tarefa): Tarefa {
 
 export function RestritaTDAH() {
   const navigate = useNavigate();
+
+  const [menuAberto, setMenuAberto] = useState(false);
 
   const hoje = dateKey(new Date());
 
@@ -223,58 +228,77 @@ export function RestritaTDAH() {
 
   return (
     <div className="restrita-page">
-      <aside className="Navbar-Lateral">
-        <Link className="linklogo" to="/">
-          <button id="logores">
-            <span className="planol">Plano</span>
+      <aside className={`Navbar-Lateral ${menuAberto ? "menu-aberto" : ""}`}>
+  <div className="topo-navbar">
+    <Link
+      className="linklogo"
+      to="/"
+      onClick={() => setMenuAberto(false)}
+    >
+      <button id="logores">
+        <span className="planol">Plano</span>
+        <span className="levep">Leve</span>
+      </button>
+    </Link>
 
-            <span className="levep">Leve</span>
-          </button>
-        </Link>
+    <button
+      type="button"
+      className="menu-hamburguer"
+      onClick={() => setMenuAberto(!menuAberto)}
+      aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+      aria-expanded={menuAberto}
+    >
+      {menuAberto ? <X size={28} /> : <Menu size={28} />}
+    </button>
+  </div>
 
-        <div id="Nav-Bar">
-          <NavLink
-            end
-            to="/RestritaTDAH"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <House />
-            Inicio
-          </NavLink>
+  <div id="Nav-Bar">
+    <NavLink
+      end
+      to="/RestritaTDAH"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <House />
+      Inicio
+    </NavLink>
 
-          <NavLink
-            to="/Conexoes"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <Users />
-            Conexão
-          </NavLink>
+    <NavLink
+      to="/Conexoes"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <Users />
+      Conexão
+    </NavLink>
 
-          <NavLink
-            to="/Dashboard"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <LayoutDashboard />
-            Dashboard
-          </NavLink>
+    <NavLink
+      to="/Dashboard"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <LayoutDashboard />
+      Dashboard
+    </NavLink>
 
-          <NavLink
-            to="/Config"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <Settings />
-            Configuração
-          </NavLink>
-        </div>
-      </aside>
+    <NavLink
+      to="/Config"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <Settings />
+      Configuração
+    </NavLink>
+  </div>
+</aside>
 
       <div id="Div2">
         <header className="calendar-header">
@@ -282,6 +306,10 @@ export function RestritaTDAH() {
             <h2>Minhas tarefas</h2>
 
             <p>Veja as tarefas que seu responsável criou para você.</p>
+          </div>
+
+          <div className="header-actions">
+            <Notificacoes />
           </div>
         </header>
 

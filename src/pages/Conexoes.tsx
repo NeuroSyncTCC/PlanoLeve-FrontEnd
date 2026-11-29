@@ -6,6 +6,8 @@ import {
   LayoutDashboard,
   Settings,
   Users,
+  Menu,
+  X,
 } from "lucide-react";
 
 import { useCallback, useEffect, useState } from "react";
@@ -29,6 +31,9 @@ const formatarData = (data: string) =>
   new Date(data).toLocaleDateString("pt-BR");
 
 export function Conexoes() {
+
+  const [menuAberto, setMenuAberto] = useState(false);
+
   const navigate = useNavigate();
 
   const [codigo, setCodigo] = useState("");
@@ -133,58 +138,73 @@ export function Conexoes() {
 
   return (
     <div className="restrita-page">
-      <aside className="Navbar-Lateral">
-        <Link className="linklogo" to="/">
-          <button id="logores">
-            <span className="planol">Plano</span>
+      <aside className={`Navbar-Lateral ${menuAberto ? "menu-aberto" : ""}`}>
+  <div className="topo-navbar">
+    <Link className="linklogo" to="/" onClick={() => setMenuAberto(false)}>
+      <button id="logores">
+        <span className="planol">Plano</span>
+        <span className="levep">Leve</span>
+      </button>
+    </Link>
 
-            <span className="levep">Leve</span>
-          </button>
-        </Link>
+    <button
+      type="button"
+      className="menu-hamburguer"
+      onClick={() => setMenuAberto(!menuAberto)}
+      aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+      aria-expanded={menuAberto}
+    >
+      {menuAberto ? <X size={28} /> : <Menu size={28} />}
+    </button>
+  </div>
 
-        <div id="Nav-Bar">
-          <NavLink
-            end
-            to="/Restrita"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <House />
-            Inicio
-          </NavLink>
+  <div id="Nav-Bar">
+    <NavLink
+      end
+      to="/Restrita"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <House />
+      Inicio
+    </NavLink>
 
-          <NavLink
-            to="/Conexoes"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <Users />
-            Conexões
-          </NavLink>
+    <NavLink
+      to="/Conexoes"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <Users />
+      Conexões
+    </NavLink>
 
-          <NavLink
-            to="/Dashboard"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <LayoutDashboard />
-            Dashboard
-          </NavLink>
+    <NavLink
+      to="/Dashboard"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <LayoutDashboard />
+      Dashboard
+    </NavLink>
 
-          <NavLink
-            to="/Config"
-            className={({ isActive }) =>
-              isActive ? "AlinhaIcon active" : "AlinhaIcon"
-            }
-          >
-            <Settings />
-            Configurações
-          </NavLink>
-        </div>
-      </aside>
+    <NavLink
+      to="/Config"
+      className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+      }
+      onClick={() => setMenuAberto(false)}
+    >
+      <Settings />
+      Configurações
+    </NavLink>
+  </div>
+</aside>
 
       <div id="Div2">
         <header className="calendar-header">

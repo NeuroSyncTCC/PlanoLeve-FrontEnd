@@ -306,3 +306,65 @@
         min-width: 0;
     }
 }
+
+/* ===== MENU HAMBURGUER ===== */
+
+.topo-navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-hamburguer {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@media (max-width: 860px) {
+    .Navbar-Lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 75px;
+        padding: 12px 20px;
+        align-items: stretch;
+        box-sizing: border-box;
+    }
+
+    .topo-navbar {
+        justify-content: space-between;
+    }
+
+    #logores {
+        margin-bottom: 0;
+    }
+
+    .menu-hamburguer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #Nav-Bar {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .Navbar-Lateral.menu-aberto #Nav-Bar {
+        display: flex;
+    }
+
+    #Nav-Bar .AlinhaIcon {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+}

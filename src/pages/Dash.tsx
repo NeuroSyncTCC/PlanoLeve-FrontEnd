@@ -10,7 +10,9 @@ import {
     Play,
     Pause,
     RotateCcw,
-    CheckCircle2
+    CheckCircle2,
+    Menu,
+    X
 } from "lucide-react";
 
 import { Link, NavLink } from "react-router-dom";
@@ -130,7 +132,9 @@ function calcularOfensiva(tarefas: Tarefa[]) {
 }
 
 export function Dashboard() {
-
+    
+    const [menuAberto, setMenuAberto] = useState(false);
+    
     const [usuario, setUsuario] = useState<Usuario | null>(null);
 
     const [usuariosConectados, setUsuariosConectados] =
@@ -406,73 +410,87 @@ export function Dashboard() {
 
     return (
         <>
-            <aside className="Navbar-Lateral">
+            <aside className={`Navbar-Lateral ${menuAberto ? "menu-aberto" : ""}`}>
 
-                <Link className="linklogo" to="/">
-                    <button id="logores">
-                        <span className="planol">Plano</span>
-                        <span className="levep">Leve</span>
-                    </button>
-                </Link>
+    <div className="topo-navbar">
 
-                <div id="Nav-Bar">
+        <Link
+            className="linklogo"
+            to="/"
+            onClick={() => setMenuAberto(false)}
+        >
+            <button id="logores">
+                <span className="planol">Plano</span>
+                <span className="levep">Leve</span>
+            </button>
+        </Link>
 
-                    <NavLink
-                        end
-                        to={
-                            usuario?.tipo === "tdah"
-                                ? "/RestritaTDAH"
-                                : "/Restrita"
-                        }
-                        className={({ isActive }) =>
-                            isActive
-                                ? "AlinhaIcon active"
-                                : "AlinhaIcon"
-                        }
-                    >
-                        <House />
-                        Início
-                    </NavLink>
+        <button
+            type="button"
+            className="menu-hamburguer"
+            onClick={() => setMenuAberto(!menuAberto)}
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+        >
+            {menuAberto ? <X size={28} /> : <Menu size={28} />}
+        </button>
 
-                    <NavLink
-                        to="/Conexoes"
-                        className={({ isActive }) =>
-                        isActive
-                        ? "AlinhaIcon active"
-                        : "AlinhaIcon"
-                    }
-                >
-                    <Users />
-                    Conexões
-                    </NavLink>
+    </div>
 
-                    <NavLink
-                        to="/Dashboard"
-                        className={({ isActive }) =>
-                            isActive
-                                ? "AlinhaIcon active"
-                                : "AlinhaIcon"
-                        }
-                    >
-                        <LayoutDashboard />
-                        Dashboard
-                    </NavLink>
+    <div id="Nav-Bar">
 
-                    <NavLink
-                        to="/Config"
-                        className={({ isActive }) =>
-                            isActive
-                                ? "AlinhaIcon active"
-                                : "AlinhaIcon"
-                        }
-                    >
-                        <Settings />
-                        Configurações
-                    </NavLink>
+        <NavLink
+            end
+            to={
+                usuario?.tipo === "tdah"
+                    ? "/RestritaTDAH"
+                    : "/Restrita"
+            }
+            className={({ isActive }) =>
+                isActive ? "AlinhaIcon active" : "AlinhaIcon"
+            }
+            onClick={() => setMenuAberto(false)}
+        >
+            <House />
+            Início
+        </NavLink>
 
-                </div>
+        <NavLink
+            to="/Conexoes"
+            className={({ isActive }) =>
+                isActive ? "AlinhaIcon active" : "AlinhaIcon"
+            }
+            onClick={() => setMenuAberto(false)}
+        >
+            <Users />
+            Conexões
+        </NavLink>
 
-            </aside>
+        <NavLink
+            to="/Dashboard"
+            className={({ isActive }) =>
+                isActive ? "AlinhaIcon active" : "AlinhaIcon"
+            }
+            onClick={() => setMenuAberto(false)}
+        >
+            <LayoutDashboard />
+            Dashboard
+        </NavLink>
+
+        <NavLink
+            to="/Config"
+            className={({ isActive }) =>
+                isActive ? "AlinhaIcon active" : "AlinhaIcon"
+            }
+            onClick={() => setMenuAberto(false)}
+        >
+            <Settings />
+            Configurações
+        </NavLink>
+
+    </div>
+
+</aside>
 
             <header className="Header">
 

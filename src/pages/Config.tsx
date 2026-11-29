@@ -10,6 +10,8 @@ import {
   Settings,
   Pencil,
   Users,
+  Menu,
+  X
 } from 'lucide-react'
 
 
@@ -19,6 +21,9 @@ const API_URL =
 
 
 export function Configuracoes() {
+
+  const [menuAberto, setMenuAberto] = useState(false);
+
   const navigate = useNavigate()
 
   const [nome, setNome] = useState('')
@@ -416,78 +421,64 @@ export function Configuracoes() {
     <>
       <div className="restrita-page">
 
-        <aside className="Navbar-Lateral">
-
-          <Link className="linklogo" to="/">
+        <aside className={`Navbar-Lateral ${menuAberto ? "menu-aberto" : ""}`}>
+    <div className="topo-navbar">
+        <Link className="linklogo" to="/" onClick={() => setMenuAberto(false)}>
             <button id="logores">
-              <span className="planol">
-                Plano
-              </span>
-
-              <span className="levep">
-                Leve
-              </span>
+                <span className="planol">Plano</span>
+                <span className="levep">Leve</span>
             </button>
-          </Link>
+        </Link>
 
-          <div id="Nav-Bar">
+        <button
+            type="button"
+            className="menu-hamburguer"
+            onClick={() => setMenuAberto(!menuAberto)}
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+        >
+            {menuAberto ? <X size={28} /> : <Menu size={28} />}
+        </button>
+    </div>
 
-            <NavLink
-              to={
-                tipoUsuario === 'tdah'
-                  ? '/RestritaTDAH'
-                  : tipoUsuario === 'responsavel'
-                    ? '/Restrita'
-                    : '/Config'
-              }
-              className={({ isActive }) =>
-                isActive
-                  ? 'AlinhaIcon active'
-                  : 'AlinhaIcon'
-              }
-            >
-              <House />
-              Inicio
-            </NavLink>
+    <div id="Nav-Bar">
+    <NavLink
+    end
+    to={tipoUsuario === 'tdah' ? '/RestritaTDAH' : '/Restrita'}
+    className={({ isActive }) =>
+        isActive ? "AlinhaIcon active" : "AlinhaIcon"
+    }
+    onClick={() => setMenuAberto(false)}
+>
+    <House /> Início
+</NavLink>
 
-            <NavLink
-              to="/Conexoes"
-              className={({ isActive }) =>
-                isActive ? "AlinhaIcon active" : "AlinhaIcon"
-              }
-            >
-              <Users />
-              Conexões
-            </NavLink>
+    <NavLink
+        to="/Conexoes"
+        className="AlinhaIcon"
+        onClick={() => setMenuAberto(false)}
+    >
+        <Users /> Conexões
+    </NavLink>
 
-            <NavLink
-              to="/Dashboard"
-              className={({ isActive }) =>
-                isActive
-                  ? 'AlinhaIcon active'
-                  : 'AlinhaIcon'
-              }
-            >
-              <LayoutDashboard />
-              Dashboard
-            </NavLink>
+    <NavLink
+        to="/Dashboard"
+        className="AlinhaIcon"
+        onClick={() => setMenuAberto(false)}
+    >
+        <LayoutDashboard /> Dashboard
+    </NavLink>
 
-
-            <NavLink
-              end
-              to="/Config"
-              className={({ isActive }) =>
-                isActive
-                  ? 'AlinhaIcon active'
-                  : 'AlinhaIcon'
-              }
-            >
-              <Settings />
-              Configurações
-            </NavLink>
-
-          </div>
-        </aside>
+    <NavLink
+        end
+        to="/Config"
+        className="AlinhaIcon"
+        onClick={() => setMenuAberto(false)}
+    >
+        <Settings /> Configurações
+    </NavLink>
+</div>
+</aside>
 
 
         <main className="config-content">

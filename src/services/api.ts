@@ -136,3 +136,41 @@ export const atualizarStatusTarefa = (id: number, checked: boolean) =>
     `/api/tasks/${id}/status`,
     { checked },
   );
+
+export type TipoNotificacao =
+  | "solicitacao_conexao"
+  | "conexao_aprovada"
+  | "conexao_recusada"
+  | "nova_tarefa"
+  | "conexao_encerrada";
+
+export type Notificacao = {
+  id: number;
+  tipo: TipoNotificacao;
+  mensagem: string;
+  link: string | null;
+  lida: boolean;
+  created_at: string;
+};
+
+export const listarNotificacoes = (limite = 20, antesDoId?: number) => {
+  const parametros = new URLSearchParams({ limite: String(limite) });
+
+  if (antesDoId !== undefined) {
+    parametros.set("antes_do_id", String(antesDoId));
+  }
+
+  return requisicao<Notificacao[]>(
+    "GET",
+    `/api/notificacoes?${parametros.toString()}`,
+  );
+};
+
+export const contarNotificacoesNaoLidas = () =>
+  requisicao<{ nao_lidas: number }>("GET", "/api/notificacoes/contagem");
+
+export const marcarNotificacaoComoLida = (id: number) =>
+  requisicao<{ mensagem: string }>("PATCH", `/api/notificacoes/${id}/lida`);
+
+export const marcarTodasNotificacoesComoLidas = () =>
+  requisicao<{ mensagem: string }>("PATCH", "/api/notificacoes/lidas");

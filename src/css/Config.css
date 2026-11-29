@@ -225,3 +225,107 @@
     color: #16a34a;
     background-color: #f0fdf4;
 }
+
+@media (max-width: 860px) {
+    .config-content {
+        padding: 30px 16px;
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .config-container {
+        width: 100%;
+        max-width: 600px;
+        min-height: auto;
+        padding: 25px 20px;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .config-container {
+        padding: 20px 15px;
+    }
+
+    .avatar-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profile-nome {
+        align-items: center;
+    }
+
+    .avatar-buttons {
+        justify-content: center;
+    }
+}
+
+/* MENU HAMBURGUER */
+
+.topo-navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-hamburguer {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@media (max-width: 860px) {
+    .Navbar-Lateral {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 75px;
+        padding: 12px 20px;
+        align-items: stretch;
+        box-sizing: border-box;
+    }
+
+    .topo-navbar {
+        justify-content: space-between;
+    }
+
+    #logores {
+        margin-bottom: 0;
+    }
+
+    .menu-hamburguer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #Nav-Bar {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .Navbar-Lateral.menu-aberto #Nav-Bar {
+        display: flex;
+    }
+
+    #Nav-Bar a {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+
+    .config-content {
+        padding-left: 16px;
+    }
+}
